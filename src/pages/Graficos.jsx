@@ -1187,8 +1187,7 @@ function Graficos() {
                   onClick={(entry) => handleTickerClick(entry.name)}
                 >
                   {internacionalData.map((entry, idx) => {
-                    const entryTipo = portfolioBase.find(p => p.ticker === entry.name)?.tipo;
-                    const fill = entryTipo === 'Euro' ? typeColors['Euro'] : INTL_COLORS[idx % INTL_COLORS.length];
+                    const fill = INTL_COLORS[idx % INTL_COLORS.length];
                     return (
                       <Cell
                         key={entry.name}

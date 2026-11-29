@@ -17,7 +17,7 @@ export const typeColors = {
 };
 
 export const CHART_COLORS = [C_RF,'#CC8800','#0099CC','#CC44CC','#00BB66','#FF5555','#3399FF','#FF8800','#66CC00','#9933FF','#FFD700','#00CCCC'];
-export const INTL_COLORS = ['#3E1F00','#90EE90','#4A2800','#77DD77','#2D1B00','#A5D6A7','#5C3317','#81C784'];
+export const INTL_COLORS = ['#87CEEB','#B0E0E6','#7EC8E3','#A6D8F0','#5DADE2','#C7E9F7','#4A9FD8','#D6F0FA'];
 
 export const corretoraPorTicker = {
   BBAS3: 'C6', TRXF11: 'C6', GARE11: 'C6', LTBX11: 'C6', XPML11: 'C6',
