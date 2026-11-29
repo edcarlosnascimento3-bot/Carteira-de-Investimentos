@@ -542,9 +542,13 @@ function Graficos() {
       if (t.operacao === 'Compra') map[year] += t.investido;
       else map[year] -= t.investido;
     });
+    let acc = 0;
     return Object.entries(map)
       .sort(([a], [b]) => a - b)
-      .map(([name, value]) => ({ name: String(name), value: Math.round(value * 100) / 100 }));
+      .map(([name, value]) => {
+        acc += value;
+        return { name: String(name), value: Math.round(value * 100) / 100, patrimonio: Math.round(acc * 100) / 100 };
+      });
   }, [transactions]);
 
   const patrimonioEvolData = useMemo(() => {
@@ -677,6 +681,15 @@ function Graficos() {
     const { x, y, width, value } = props;
     return (
       <text x={x + width / 2} y={y - 8} fill={isLight ? '#000000' : '#FFFFFF'} fontSize={13} fontWeight={700} textAnchor="middle">
+        {formatCurrency(value)}
+      </text>
+    );
+  };
+
+  const renderPatrimonioBarLabel = (props) => {
+    const { x, y, width, value } = props;
+    return (
+      <text x={x + width / 2} y={y - 24} fill={isLight ? '#000000' : 'var(--gold-soft)'} fontSize={11} fontWeight={700} textAnchor="middle">
         {formatCurrency(value)}
       </text>
     );
@@ -1560,14 +1573,27 @@ function Graficos() {
       {evolData.length > 0 && (
         <div className="chart-card" style={{ display: 'flex', flexDirection: 'column', position: 'relative', gridColumn: '1 / -1' }}>
           <h2 style={{ textAlign: 'center' }}>Investimento Ano a Ano</h2>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', padding: '4px 0 8px' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.9em', fontWeight: 700 }}>
+              <span style={{ width: 12, height: 12, background: '#7B1FA2', borderRadius: 2, display: 'inline-block' }} />
+              Investimento
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.9em', fontWeight: 700 }}>
+              <span style={{ width: 12, height: 12, background: 'var(--gold)', borderRadius: 2, display: 'inline-block' }} />
+              Patrimônio
+            </span>
+          </div>
           <div style={{ flex: 1, minHeight: 0 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={evolData} margin={{ left: 30, right: 30, top: 30, bottom: 10 }} barSize={60}>
+              <BarChart data={evolData} margin={{ left: 30, right: 30, top: 50, bottom: 10 }} barSize={50} barGap={8}>
                 <XAxis dataKey="name" tick={{ fill: isLight ? '#000000' : 'var(--gold-soft)', fontSize: 13, fontWeight: 700 }} axisLine={{ stroke: 'var(--border)' }} tickLine={false} />
                 <YAxis tick={{ fill: isLight ? '#000000' : 'var(--text-muted)', fontSize: 11 }} axisLine={{ stroke: 'var(--border)' }} tickLine={false} />
                 <Tooltip cursor={false} contentStyle={tooltipStyle} formatter={(v) => formatCurrency(v)} />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#7B1FA2" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
+                <Bar dataKey="value" name="Investimento" radius={[8, 8, 0, 0]} fill="#7B1FA2" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
                   <LabelList dataKey="value" content={renderEvolLabel} />
+                </Bar>
+                <Bar dataKey="patrimonio" name="Patrimônio" radius={[8, 8, 0, 0]} fill="var(--gold)" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
+                  <LabelList dataKey="patrimonio" content={renderPatrimonioBarLabel} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

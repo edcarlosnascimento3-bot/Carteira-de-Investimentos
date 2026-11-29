@@ -274,3 +274,32 @@
 - Confirmar com usuario em producao (deploy Vercel automatico) se o lancamento agora persiste ao salvar no Compra
 
 ---
+
+## 2026-11-29
+
+**Foco:** Diagnosticar DÓLAR ausente no gráfico Internacional; trocar rosca para azul claro e publicar.
+**Arquivos alterados:** `src/data/constants.js`, `src/pages/Graficos.jsx`, `CONVERSAS.md`
+**Decisões:**
+- Causa: tipos misturados no Supabase (`Renda Fixa` em 11/10/2026 + `Dólar` em 2025); `portfolioBase` herda o 1º tipo e o filtro não pega. Usuário ajustou os dados.
+- EURO fora por saldo zero (3500 compras/vendas) — tido como correto.
+- Deploy via commit `aaf05a8` em `main` + push (CLI sem token válido).
+**Pendências:**
+- Confirmar no navegador a rosca azul e o DÓLAR (bundle `Graficos-b5guqFFb.js` já contém `#87ceeb` em produção).
+- Renovar token da Vercel CLI, se necessário.
+
+---
+
+## 2026-11-29
+
+**Foco:** Diagnosticar pico de 2023 no gráfico Rentabilidade de Dividendos e adicionar coluna Patrimônio ao gráfico Investimento Ano a Ano.
+**Arquivos alterados:** `src/pages/Graficos.jsx`, `CONVERSAS.md`
+**Decisões:**
+- 2023 = 20,96% porque proventos de R$ 7.256,58 foram divididos pela base de R$ 34.628,44 (capital de 2022); aportes de 2023 só entram na base de 2024.
+- Simuladas 3 metodologias: fim do ano (2023 = 7,15%), média simples (10,67%), média ponderada por mês (10,52%) — usuário ainda não escolheu alteração.
+- Nova barra `patrimonio` (acumulado) em `evolData`, cor `var(--gold)`, legenda e rótulo próprios; gráfico original mantido.
+- Build OK e 207 testes OK; deploy via commit/push em `main`.
+**Pendências:**
+- Definir se a metodologia de Rentabilidade de Dividendos será alterada.
+- Confirmar no navegador a nova barra amarela em produção.
+
+---
