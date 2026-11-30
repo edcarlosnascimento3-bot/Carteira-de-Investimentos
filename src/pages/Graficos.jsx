@@ -547,9 +547,11 @@ function Graficos() {
       .sort(([a], [b]) => a - b)
       .map(([name, value]) => {
         acc += value;
-        return { name: String(name), value: Math.round(value * 100) / 100, patrimonio: null };
+        const v = Math.round(value * 100) / 100;
+        return { name: String(name), value: v, patrimonio: null, barValue: v };
       });
-    rows.push({ name: 'Patrimônio', value: null, patrimonio: Math.round(acc * 100) / 100 });
+    const total = Math.round(acc * 100) / 100;
+    rows.push({ name: 'Patrimônio', value: null, patrimonio: total, barValue: total });
     return rows;
   }, [transactions]);
 
@@ -689,15 +691,28 @@ function Graficos() {
     );
   };
 
-  const renderPatrimonioBarLabel = (props) => {
-    const { x, y, width, value } = props;
+  const renderEvolBarLabel = (props) => {
+    const { x, y, width, value, payload } = props;
     if (value == null) return null;
+    const isPatrimonio = payload?.name === 'Patrimônio';
     return (
-      <text x={x + width / 2} y={y - 24} fill={isLight ? '#000000' : 'var(--gold-soft)'} fontSize={11} fontWeight={700} textAnchor="middle">
+      <text
+        x={x + width / 2}
+        y={y - (isPatrimonio ? 24 : 8)}
+        fill={isLight ? '#000000' : isPatrimonio ? 'var(--gold-soft)' : '#FFFFFF'}
+        fontSize={isPatrimonio ? 11 : 13}
+        fontWeight={700}
+        textAnchor="middle"
+      >
         {formatCurrency(value)}
       </text>
     );
   };
+
+  const formatEvolTooltip = (value, _name, entry) => [
+    formatCurrency(value),
+    entry?.payload?.name === 'Patrimônio' ? 'Patrimônio acumulado' : 'Investimento',
+  ];
 
   const renderPatrimonioLabel = (props) => {
     const { x, y, value } = props;
@@ -1589,15 +1604,15 @@ function Graficos() {
           </div>
           <div style={{ flex: 1, minHeight: 0 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={evolData} margin={{ left: 30, right: 30, top: 50, bottom: 10 }} barSize={50} barGap={8}>
+              <BarChart data={evolData} margin={{ left: 30, right: 30, top: 50, bottom: 10 }} barSize={50}>
                 <XAxis dataKey="name" tick={{ fill: isLight ? '#000000' : 'var(--gold-soft)', fontSize: 13, fontWeight: 700 }} axisLine={{ stroke: 'var(--border)' }} tickLine={false} />
                 <YAxis tick={{ fill: isLight ? '#000000' : 'var(--text-muted)', fontSize: 11 }} axisLine={{ stroke: 'var(--border)' }} tickLine={false} />
-                <Tooltip cursor={false} contentStyle={tooltipStyle} formatter={(v) => formatCurrency(v)} />
-                <Bar dataKey="value" name="Investimento" radius={[8, 8, 0, 0]} fill="#7B1FA2" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
-                  <LabelList dataKey="value" content={renderEvolLabel} />
-                </Bar>
-                <Bar dataKey="patrimonio" name="Acumulado" radius={[8, 8, 0, 0]} fill="var(--gold)" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
-                  <LabelList dataKey="patrimonio" content={renderPatrimonioBarLabel} />
+                <Tooltip cursor={false} contentStyle={tooltipStyle} formatter={formatEvolTooltip} />
+                <Bar dataKey="barValue" radius={[8, 8, 0, 0]} activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
+                  {evolData.map((entry) => (
+                    <Cell key={entry.name} fill={entry.name === 'Patrimônio' ? 'var(--gold)' : '#7B1FA2'} />
+                  ))}
+                  <LabelList dataKey="barValue" content={renderEvolBarLabel} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

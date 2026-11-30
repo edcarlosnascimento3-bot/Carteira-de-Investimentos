@@ -318,3 +318,18 @@
 - Confirmar visualmente a barra única no canto direito em produção.
 
 ---
+
+## 2026-11-29
+
+**Foco:** Alinhar os rótulos dos anos e o nome "Patrimônio" com as barras do gráfico Investimento Ano a Ano.
+**Arquivos alterados:** `src/pages/Graficos.jsx`, `CONVERSAS.md`
+**Decisões:**
+- Substituídas as duas séries (com valores `null`) por uma única série `barValue`, com `Cell` definindo a cor: roxa nos anos, amarela em "Patrimônio".
+- Isso centraliza cada barra em sua categoria, alinhando o rótulo do eixo X e o valor acima da barra.
+- Tooltip mantém "Investimento" nos anos e "Patrimônio acumulado" na coluna final.
+- Build OK e 207 testes OK; deploy via commit/push em `main`.
+**Pendências:**
+- Definir se a metodologia de Rentabilidade de Dividendos será alterada.
+- Confirmar visualmente o alinhamento em produção.
+
+---
