@@ -303,3 +303,18 @@
 - Confirmar no navegador a nova barra amarela em produção.
 
 ---
+
+## 2026-11-29
+
+**Foco:** Ajustar o gráfico Investimento Ano a Ano para mostrar uma única coluna amarela de patrimônio acumulado no canto direito.
+**Arquivos alterados:** `src/pages/Graficos.jsx`, `CONVERSAS.md`
+**Decisões:**
+- Usuário escolheu manter as barras roxas anuais e ter só uma barra amarela final (não uma por ano).
+- `evolData` ganha categoria extra `Patrimônio` com `value: null` e `patrimonio` = acumulado total; anos ficam com `patrimonio: null`.
+- Rótulos protegidos contra `value == null` para evitar erro no `formatCurrency`; layout e tooltip preservados.
+- Build OK e 207 testes OK; deploy via commit/push em `main`.
+**Pendências:**
+- Definir se a metodologia de Rentabilidade de Dividendos será alterada.
+- Confirmar visualmente a barra única no canto direito em produção.
+
+---

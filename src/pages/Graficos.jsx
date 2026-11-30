@@ -543,12 +543,14 @@ function Graficos() {
       else map[year] -= t.investido;
     });
     let acc = 0;
-    return Object.entries(map)
+    const rows = Object.entries(map)
       .sort(([a], [b]) => a - b)
       .map(([name, value]) => {
         acc += value;
-        return { name: String(name), value: Math.round(value * 100) / 100, patrimonio: Math.round(acc * 100) / 100 };
+        return { name: String(name), value: Math.round(value * 100) / 100, patrimonio: null };
       });
+    rows.push({ name: 'Patrimônio', value: null, patrimonio: Math.round(acc * 100) / 100 });
+    return rows;
   }, [transactions]);
 
   const patrimonioEvolData = useMemo(() => {
@@ -679,6 +681,7 @@ function Graficos() {
 
   const renderEvolLabel = (props) => {
     const { x, y, width, value } = props;
+    if (value == null) return null;
     return (
       <text x={x + width / 2} y={y - 8} fill={isLight ? '#000000' : '#FFFFFF'} fontSize={13} fontWeight={700} textAnchor="middle">
         {formatCurrency(value)}
@@ -688,6 +691,7 @@ function Graficos() {
 
   const renderPatrimonioBarLabel = (props) => {
     const { x, y, width, value } = props;
+    if (value == null) return null;
     return (
       <text x={x + width / 2} y={y - 24} fill={isLight ? '#000000' : 'var(--gold-soft)'} fontSize={11} fontWeight={700} textAnchor="middle">
         {formatCurrency(value)}
@@ -1580,7 +1584,7 @@ function Graficos() {
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.9em', fontWeight: 700 }}>
               <span style={{ width: 12, height: 12, background: 'var(--gold)', borderRadius: 2, display: 'inline-block' }} />
-              Patrimônio
+              Patrimônio acumulado
             </span>
           </div>
           <div style={{ flex: 1, minHeight: 0 }}>
@@ -1592,7 +1596,7 @@ function Graficos() {
                 <Bar dataKey="value" name="Investimento" radius={[8, 8, 0, 0]} fill="#7B1FA2" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
                   <LabelList dataKey="value" content={renderEvolLabel} />
                 </Bar>
-                <Bar dataKey="patrimonio" name="Patrimônio" radius={[8, 8, 0, 0]} fill="var(--gold)" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
+                <Bar dataKey="patrimonio" name="Acumulado" radius={[8, 8, 0, 0]} fill="var(--gold)" activeBar={{ stroke: '#FFF', strokeWidth: 2, filter: 'brightness(1.15)' }}>
                   <LabelList dataKey="patrimonio" content={renderPatrimonioBarLabel} />
                 </Bar>
               </BarChart>
