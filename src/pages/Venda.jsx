@@ -20,6 +20,7 @@ function Venda() {
     cnpj: '',
     tipo: '',
     segmento: '',
+    corretora: '',
     data: '',
     quantidade: '',
     valor: '',
@@ -45,6 +46,8 @@ function Venda() {
   const segmentosCadastrados = [...new Set(transactions.map((t) => t.segmento).filter(Boolean))].sort();
   const segmentosUnicos = [...new Set([...segmentos, ...segmentosCadastrados])].sort();
 
+  const corretorasCadastradas = [...new Set(transactions.map((t) => (t.corretora || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
   const handleChange = useCallback((field, value) => {
     setForm((prev) => {
       const next = { ...prev, [field]: value };
@@ -67,7 +70,7 @@ function Venda() {
   };
 
   const confirmClear = () => {
-    setForm({ ticker: '', nome: '', cnpj: '', tipo: '', segmento: '', data: '', quantidade: '', valor: '', taxas: '' });
+    setForm({ ticker: '', nome: '', cnpj: '', tipo: '', segmento: '', corretora: '', data: '', quantidade: '', valor: '', taxas: '' });
     setSaved(false);
     setErrors([]);
     setShowConfirm(false);
@@ -112,6 +115,7 @@ function Venda() {
       cnpj: form.cnpj,
       tipo: form.tipo,
       segmento: form.segmento,
+      corretora: form.corretora.trim(),
       operacao: 'Venda',
       data: dataBR,
       ano,
@@ -138,7 +142,7 @@ function Venda() {
 
     setSaved(true);
     setErrors([]);
-    setForm({ ticker: '', nome: '', cnpj: '', tipo: '', segmento: '', data: '', quantidade: '', valor: '', taxas: '' });
+    setForm({ ticker: '', nome: '', cnpj: '', tipo: '', segmento: '', corretora: '', data: '', quantidade: '', valor: '', taxas: '' });
     setTimeout(() => setSaved(false), 3000);
   };
 
@@ -234,6 +238,22 @@ function Venda() {
             <datalist id="segmentos-list-venda">
               {segmentosUnicos.map((s) => (
                 <option key={s} value={s} />
+              ))}
+            </datalist>
+          </div>
+          <div>
+            <label style={labelStyle}>Corretora</label>
+            <input
+              style={{ ...inputStyle, color: form.corretora ? 'var(--text)' : 'var(--text-faint)' }}
+              list="corretoras-list-venda"
+              value={form.corretora}
+              autoComplete="off"
+              onChange={(e) => handleChange('corretora', e.target.value)}
+              placeholder="Selecione ou digite a corretora"
+            />
+            <datalist id="corretoras-list-venda">
+              {corretorasCadastradas.map((c) => (
+                <option key={c} value={c} />
               ))}
             </datalist>
           </div>

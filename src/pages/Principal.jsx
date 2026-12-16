@@ -8,6 +8,12 @@ import LogoImage from '../components/LogoImage';
 import { ETFS_RENDA_FIXA } from '../data/etfRendaFixa';
 import { typeIcons, typeColors, typeBorders } from '../utils/helpers';
 
+// Rolagem do ticker tape em velocidade constante para todos os usuários:
+// 8s por ativo (15 ativos = 120s, duração atual de referência).
+// Antes a duração era fixa em 120s no CSS: carteiras menores percorriam
+// uma distância muito menor no mesmo tempo e a rolagem parecia lenta.
+const TICKER_SECONDS_PER_ITEM = 8;
+
 function Principal() {
   const { transactions } = useTransactions();
   const { proventos } = useProventos();
@@ -216,10 +222,15 @@ function Principal() {
       change: changes[t] ?? 0,
     }));
 
+  const tickerDurationSeconds = Math.max(
+    tickerItems.length * TICKER_SECONDS_PER_ITEM,
+    TICKER_SECONDS_PER_ITEM,
+  );
+
   return (
     <div>
       <div className="ticker-tape">
-        <div className="ticker-track">
+        <div className="ticker-track" style={{ animationDuration: `${tickerDurationSeconds}s` }}>
           {tickerItems.map((item, i) => {
             const color = item.change >= 0 ? '#00CC66' : '#FF5555';
             return (

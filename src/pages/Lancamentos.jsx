@@ -554,7 +554,7 @@ function Lancamentos() {
                   <td className="td-valor">{formatCurrency(row.taxa)}</td>
                   <td className="td-valor">{formatCurrency(row.investido)}</td>
                   <td className="td-valor">{formatCurrency(row.investido - row.taxa)}</td>
-                  <td className="td-corretora">{corretoraPorTicker[row.ticker] || row.corretora || '-'}</td>
+                  <td className="td-corretora">{(row.corretora || '').trim() || corretoraPorTicker[row.ticker] || '-'}</td>
                   <td className="td-acoes">
                     <button style={actionBtnStyle} onClick={() => handleEdit(row)} title="Editar lançamento" className="btn-action edit">✏️</button>
                     <button style={actionBtnStyle} onClick={() => handleDeleteClick(row)} title="Excluir lançamento" className="btn-action delete">🗑️</button>

@@ -1378,6 +1378,8 @@ table:not(.data-table) tr {
 .ticker-track {
   display: flex;
   gap: 36px;
+  /* Fallback: a duração real é definida inline em Principal.jsx,
+     proporcional à quantidade de ativos (velocidade constante p/ todos). */
   animation: tickerScroll 120s linear infinite;
   width: max-content;
 }
