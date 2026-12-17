@@ -333,3 +333,17 @@
 - Confirmar visualmente o alinhamento em produção.
 
 ---
+
+---
+
+## 2026-12-16
+
+**Foco:** Campo Corretora nos formulários de Ordens (Compra/Venda/Bonificação) e correção da velocidade do TickerScroll.
+**Arquivos alterados:** src/pages/Compra.jsx, src/pages/Venda.jsx, src/pages/Bonificacao.jsx, src/pages/Lancamentos.jsx, src/pages/Principal.jsx, src/styles/globals.css, itest.config.js, src/pages/OrdensCorretora.test.jsx, src/pages/PrincipalTickerScroll.test.jsx
+**Decisões:**
+- Campo Corretora (input+datalist) após Segmento nos 3 forms; sugestões vêm da coluna Corretora de Lançamentos (valor explícito ou fallback corretoraPorTicker), dedupe e ordem alfabética pt-BR; valor salvo em corretora.
+- Lançamentos passou a priorizar ow.corretora salvo sobre o mapa fixo por ticker.
+- TickerScroll: duração fixa 120s causava lentidão em carteiras pequenas; passou a tivos * 8s (mín. 8s) para velocidade constante por ativo (15 ativos = 120s, referência).
+- itest.config.js alinhado ao Vite com plugin React para testes JSX.
+**Pendências:**
+- Confirmar em produção (Vercel) que o campo Corretora lista RICO/C6/XP etc. e que o ticker scroll ficou com velocidade uniforme entre usuários.
