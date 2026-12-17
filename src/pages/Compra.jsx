@@ -6,6 +6,7 @@ import { useRfManual } from '../context/RfManualContext';
 import ConfirmModal from '../components/Modals/ConfirmModal';
 import Toast from '../components/Toast';
 import { getTickerInfo, saveTickerInfo } from '../services/tickerRegistry';
+import { corretoraPorTicker } from '../data/constants';
 
 function Compra() {
   const { transactions, addTransaction } = useTransactions();
@@ -36,7 +37,18 @@ function Compra() {
 
   const segmentosCadastrados = [...new Set(transactions.map((t) => (t.segmento || '').trim().toUpperCase()).filter(Boolean))].sort();
 
-  const corretorasCadastradas = [...new Set(transactions.map((t) => (t.corretora || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  // Mesma regra da coluna "Corretora" em Lançamentos: valor salvo na linha
+  // ou, na ausência, o mapeamento por ticker (corretoraPorTicker).
+  const corretorasCadastradas = [...new Set(
+    transactions
+      .map((t) => {
+        const explicita = (t.corretora || '').trim();
+        if (explicita) return explicita;
+        const ticker = (t.ticker || '').trim().toUpperCase();
+        return corretoraPorTicker[ticker] || '';
+      })
+      .filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   const tickers = [...new Set(transactions.map((t) => t.ticker))].sort();
 

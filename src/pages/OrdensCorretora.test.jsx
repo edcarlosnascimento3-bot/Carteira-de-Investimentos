@@ -36,12 +36,14 @@ const forms = [
 ];
 
 const transactionsComCorretoras = [
-  { ticker: 'PETR4', corretora: 'Rico' },
-  { ticker: 'VALE3', corretora: 'XP' },
+  // corretora explícita salva na linha (coluna CORRETORA de Lançamentos)
   { ticker: 'BBAS3', corretora: 'XP' },
-  { ticker: 'MXRF11', corretora: '  C6  ' },
-  { ticker: 'ITSA4', corretora: '' },
-  { ticker: 'TAEE3' },
+  { ticker: 'HGLG11', corretora: '  C6  ' },
+  // sem corretora explícita, mas ticker mapeado em corretoraPorTicker (ex.: RICO)
+  { ticker: 'PETR4', corretora: '' },
+  { ticker: 'ITSA4' },
+  // sem corretora e sem mapeamento
+  { ticker: 'DESCONHECIDO11' },
 ];
 
 function fillAndSubmit(container, corretora) {
@@ -57,7 +59,7 @@ function fillAndSubmit(container, corretora) {
   fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
 }
 
-describe.each(forms)('form $name — campo Corretora', ({ Component, operacao, listId }) => {
+describe.each(forms)('form $name - campo Corretora', ({ Component, operacao, listId }) => {
   beforeEach(() => {
     mocks.addTransaction.mockClear();
     mocks.transactions = transactionsComCorretoras;
@@ -67,14 +69,15 @@ describe.each(forms)('form $name — campo Corretora', ({ Component, operacao, l
     cleanup();
   });
 
-  it('traz as corretoras da coluna de Lançamentos em ordem alfabética, sem duplicatas', () => {
+  it('traz as corretoras da coluna de Lançamentos (explícitas + por ticker) em ordem alfabética, sem duplicatas', () => {
     const { container } = render(<Component />);
 
     const corretoraInput = screen.getByPlaceholderText('Selecione ou digite a corretora');
     expect(corretoraInput).toHaveAttribute('list', listId);
 
     const options = [...container.querySelectorAll(`#${listId} option`)].map((o) => o.value);
-    expect(options).toEqual(['C6', 'Rico', 'XP']);
+    // C6 explícita; RICO vem do fallback por ticker (PETR4/ITSA4); XP explícita
+    expect(options).toEqual(['C6', 'RICO', 'XP']);
   });
 
   it('fica logo após o campo Segmento', () => {
@@ -99,10 +102,11 @@ describe.each(forms)('form $name — campo Corretora', ({ Component, operacao, l
   });
 });
 
-describe('form Compra — sem corretoras cadastradas', () => {
+describe('form Compra - sem corretoras cadastradas', () => {
   beforeEach(() => {
     mocks.addTransaction.mockClear();
-    mocks.transactions = [{ ticker: 'PETR4' }, { ticker: 'VALE3', corretora: '   ' }];
+    // Tickers sem corretora explícita e sem mapeamento em corretoraPorTicker
+    mocks.transactions = [{ ticker: 'ZZZZ11' }, { ticker: 'YYYY11', corretora: '   ' }];
   });
 
   afterEach(() => {
