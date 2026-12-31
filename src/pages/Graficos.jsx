@@ -737,17 +737,19 @@ function Graficos() {
   };
 
   const renderCorretoraBarLabel = (props) => {
-    const { x, y, width, value, index } = props;
+    const { x, y, width, value, index, viewBox } = props;
+    const barHeight = Number(viewBox?.height ?? props.height ?? 0);
     const nome = corretoraData[index]?.name || '';
     const total = corretoraData.reduce((s, d) => s + d.value, 0);
     const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0';
     const corretora = corretoras.find(c => c.nome.toLowerCase() === nome.toLowerCase());
     const logoUrl = corretora?.logo_url;
     const logoSize = 28;
+    const showLogo = logoUrl && barHeight >= logoSize * 2;
     const labelY = y - 38;
     return (
       <g>
-        {logoUrl && (
+        {showLogo && (
           <image href={logoUrl} x={x + width / 2 - logoSize / 2} y={y + 4} width={logoSize} height={logoSize} />
         )}
         <text x={x + width / 2} y={labelY} fill={isLight ? '#000000' : '#FFF'} fontWeight="bold" fontSize={11} textAnchor="middle">
