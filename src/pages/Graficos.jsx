@@ -585,20 +585,24 @@ function Graficos() {
   }, [proventos]);
 
   const proventosMediaData = useMemo(() => {
-    const now = new Date();
-    const currentMonth = now.getMonth() + 1;
-    const currentYear = now.getFullYear();
     const map = {};
+    const mesesLancados = {};
     proventos.forEach(p => {
       const year = p.ano;
-      if (!map[year]) map[year] = 0;
+      if (!map[year]) {
+        map[year] = 0;
+        mesesLancados[year] = new Set();
+      }
       map[year] += (p.dividendos || 0) + (p.jcp || 0) + (p.rendimento || 0) + (p.reembolso || 0);
+      const month = Number(String(p.data || '').split('/')[1]);
+      if (month >= 1 && month <= 12) {
+        mesesLancados[year].add(month);
+      }
     });
     return Object.entries(map)
       .sort(([a], [b]) => a - b)
       .map(([name, value]) => {
-        const y = Number(name);
-        const months = y < currentYear ? 12 : y === currentYear ? currentMonth : 12;
+        const months = mesesLancados[name].size || 1;
         return { name, value: Math.round((value / months) * 100) / 100 };
       });
   }, [proventos]);
