@@ -347,3 +347,16 @@
 - itest.config.js alinhado ao Vite com plugin React para testes JSX.
 **Pendências:**
 - Confirmar em produção (Vercel) que o campo Corretora lista RICO/C6/XP etc. e que o ticker scroll ficou com velocidade uniforme entre usuários.
+
+---
+
+## 2026-12-31
+
+**Foco:** Ajustes em Gráficos, Menu Lateral e Ranking (sessão encerrada para migração ao projeto MeuAvião).
+**Arquivos alterados:** `src/pages/Graficos.jsx`, `src/components/Layout/Sidebar.jsx`, `src/App.jsx`, `src/pages/Ranking.jsx` (removidos `Analitico.jsx`, `AnalisarAcoes.jsx`, `AnalisarFIIs.jsx`).
+**Decisões:**
+- Média mensal de proventos dividida pelos meses com lançamento no ano (`e36db43`); logo "Por Corretora" só aparece se barra >= 56px (`3092da8`).
+- Menu: Analítico e subitens/rotas removidos por completo; ícone MIDI virou SVG de planeta Terra azul com continentes amarelos (`fe71a21`..`647ba98`).
+- Ranking > Retorno x Investimento passou a exibir só ativos com quantidade líquida > 0 (na carteira) (`19a23c3`).
+**Pendências:**
+- Nenhuma pendência de código; tudo commitado e enviado para `origin/main` (Vercel). Scripts `calc_mxrf11*.js` e `contas_mxrf11.js` mantidos locais (untracked).
