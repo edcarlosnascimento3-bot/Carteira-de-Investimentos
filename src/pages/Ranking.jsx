@@ -108,7 +108,8 @@ function Ranking() {
     const result = [];
     Object.entries(proventosTotalMap).forEach(([ticker, proventosTotal]) => {
       const invested = investedMap[ticker] || 0;
-      if (invested > 0) {
+      const qtd = quantityMap[ticker] || 0;
+      if (invested > 0 && qtd > 0) {
         result.push({
           ticker,
           total: Math.round((proventosTotal / invested) * 10000) / 100,
@@ -116,7 +117,7 @@ function Ranking() {
       }
     });
     return result.sort((a, b) => b.total - a.total);
-  }, [proventosTotalMap, investedMap]);
+  }, [proventosTotalMap, investedMap, quantityMap]);
 
   const dyData = useMemo(() => {
     if (!selectedAno) return [];
