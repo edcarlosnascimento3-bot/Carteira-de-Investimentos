@@ -25,7 +25,7 @@ const menuItems = [
   { path: '/irrf2', label: 'IRPF (Centro)', icon: '📋' },
   { path: '/relatorios', label: 'Relatórios', icon: '📄' },
   { path: '/conferencia', label: 'Simulado', icon: '🔍' },
-  { path: '/midi', label: 'MIDI', icon: '🪐' },
+  { path: '/midi', label: 'MIDI', icon: '🌎' },
   { path: '/meta', label: 'Meta', icon: '🎯' },
 ];
 
