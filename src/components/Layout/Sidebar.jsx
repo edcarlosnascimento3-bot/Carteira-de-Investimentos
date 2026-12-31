@@ -23,18 +23,9 @@ const menuItems = [
   { path: '/graficos', label: 'Gráficos', icon: '📊' },
   { path: '/irrf', label: 'IRRF', icon: '🧾' },
   { path: '/irrf2', label: 'IRPF (Centro)', icon: '📋' },
-  {
-    id: 'analitico',
-    label: 'Analítico',
-    icon: '🔍',
-    submenu: [
-      { path: '/analisar-acoes', label: 'Analisar Ações' },
-      { path: '/analisar-fiis', label: 'Analisar FIIs' },
-    ],
-  },
   { path: '/relatorios', label: 'Relatórios', icon: '📄' },
   { path: '/conferencia', label: 'Simulado', icon: '🔍' },
-  { path: '/midi', label: 'MIDI', icon: '🔗' },
+  { path: '/midi', label: 'MIDI', icon: '🪐' },
   { path: '/meta', label: 'Meta', icon: '🎯' },
 ];
 

@@ -22,9 +22,6 @@ const IRRF = lazy(() => import('./pages/IRRF'));
 const Relatorios = lazy(() => import('./pages/Relatorios'));
 const MIDI = lazy(() => import('./pages/MIDI'));
 const Meta = lazy(() => import('./pages/Meta'));
-const Analitico = lazy(() => import('./pages/Analitico'));
-const AnalisarAcoes = lazy(() => import('./pages/AnalisarAcoes'));
-const AnalisarFIIs = lazy(() => import('./pages/AnalisarFIIs'));
 const Conferencia = lazy(() => import('./pages/Conferencia'));
 const IRRF2 = lazy(() => import('./pages/IRRF2'));
 const RendaFixaManual = lazy(() => import('./pages/RendaFixaManual'));
@@ -158,9 +155,6 @@ function App() {
               <Route path="/relatorios" element={<Relatorios />} />
               <Route path="/midi" element={<MIDI />} />
               <Route path="/meta" element={<Meta />} />
-              <Route path="/analitico" element={<Analitico />} />
-              <Route path="/analisar-acoes" element={<AnalisarAcoes />} />
-              <Route path="/analisar-fiis" element={<AnalisarFIIs />} />
               <Route path="/conferencia" element={<Conferencia />} />
               <Route path="/ordens" element={<Ordens />} />
               <Route path="*" element={<Navigate to="/principal" replace />} />
